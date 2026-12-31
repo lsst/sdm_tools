@@ -62,8 +62,10 @@ def filter_columns(table: Table, filter_key: str) -> list[str]:
     unknown_column_index = 100000000
     for column in table.columns:
         if getattr(column, filter_key.replace(":", "_")):  # e.g., tap:principal -> tap_principal
-            column_index = column.tap_column_index or unknown_column_index
-            unknown_column_index += 1
+            column_index = column.tap_column_index
+            if column_index is None:
+                column_index = unknown_column_index
+                unknown_column_index += 1
             principal.append((column.name, column_index))
     return [c[0] for c in sorted(principal, key=lambda c: c[1])]
 
