@@ -1,0 +1,1 @@
+Fixed the order of principal columns in the DataLink metadata if a column has a ``tap:column_index`` of 0.
